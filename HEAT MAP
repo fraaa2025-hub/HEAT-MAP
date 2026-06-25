@@ -1,0 +1,38 @@
+############################################################
+# 05_Heatmap.R
+############################################################
+
+library(edgeR)
+library(gplots)
+
+logCPM <- cpm(y,
+              log = TRUE,
+              prior.count = 2)
+
+o1 <- order(et1$table$PValue)
+
+logCPM.con.test <- logCPM[o1[1:30],]
+
+logCPM.con.test <- t(scale(t(logCPM.con.test)))
+
+col.pan <- colorpanel(100,
+                      "blue",
+                      "white",
+                      "red")
+
+pdf("controlVStest_heatmap.pdf")
+
+heatmap.2(logCPM.con.test,
+          col = col.pan,
+          Rowv = TRUE,
+          scale = "none",
+          trace = "none",
+          dendrogram = "both",
+          cexRow = 1,
+          cexCol = 1.4,
+          density.info = "none",
+          margin = c(10,9),
+          lhei = c(2,10),
+          lwid = c(2,6))
+
+dev.off()
